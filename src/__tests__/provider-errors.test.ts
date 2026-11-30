@@ -2,6 +2,7 @@ import {
   type AbciQueryParams,
   adaptAbciQueryResponse,
   InvalidAddressError,
+  SessionNotFoundError,
   type Tm2Client,
 } from "@gnolang/tm2-js-client";
 import {
@@ -279,16 +280,29 @@ describe("constructGnoError", () => {
   });
 
   // The session queries reach the auth module, whose failures are `/std.*` —
-  // tm2's domain, not this package's, so they are deliberately not given
-  // classes here. They still carry the node's type and message.
-  test("keeps type and message for a /std.* error owned by tm2", () => {
+  // tm2's domain, not this package's, so they surface as tm2's own classes,
+  // with tm2's message and the node's log.
+  test("returns the tm2 class for a /std.* error owned by tm2", () => {
     const error = constructGnoError({
       "@type": "/std.SessionNotFoundError",
     }, sessionNotFoundLog);
 
+    expect(error).toBeInstanceOf(SessionNotFoundError);
+    expect(error).not.toBeInstanceOf(GnoABCIError);
+    expect(error.message).toBe("session not found error");
+    expect(error.log).toBe(sessionNotFoundLog);
+  });
+
+  // A `/std.*` type tm2 has no class for yet still carries the node's type
+  // and message.
+  test("keeps type and message for a /std.* error tm2 does not know", () => {
+    const error = constructGnoError({
+      "@type": "/std.SomethingNewError",
+    }, sessionNotFoundLog);
+
     expect(error).toBeInstanceOf(GnoABCIError);
-    expect((error as GnoABCIError).type).toBe("/std.SessionNotFoundError");
-    expect(error.name).toBe("std.SessionNotFoundError");
+    expect((error as GnoABCIError).type).toBe("/std.SomethingNewError");
+    expect(error.name).toBe("std.SomethingNewError");
     expect(error.message).toBe("session not found");
   });
 });

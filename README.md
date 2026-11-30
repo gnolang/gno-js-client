@@ -43,8 +43,9 @@ catch (err) {
 }
 ```
 
-Every error extends `GnoABCIError` (itself a `TM2Error`) and keeps the node's raw log
-under `log`.
+Every `/vm.*` error extends `GnoABCIError` (itself a `TM2Error`). `/std.*` errors, such as
+`SessionNotFoundError` or `UnknownRequestError`, are the `TM2Error` classes exported by
+`@gnolang/tm2-js-client`. Both keep the node's raw log under `log`.
 
 ## Documentation
 

@@ -163,7 +163,7 @@ describe("evaluateExpressionJSON", () => {
         "@type": "/std.UnknownRequestError",
       },
       ErrorClass: UnknownRequestError,
-      message: "unknown request",
+      message: "unknown request error",
       log: "unknown vm query endpoint qeval_json in vm/qeval_json",
     },
   ])("maps the node error to $ErrorClass.name", async ({
