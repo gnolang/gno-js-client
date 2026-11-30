@@ -1,5 +1,49 @@
 # Changelog
 
+## 4.0.0
+
+### Major Changes
+
+- [#287](https://github.com/gnolang/gno-js-client/pull/287) [`eec9732`](https://github.com/gnolang/gno-js-client/commit/eec9732e8a53a5cc512dd45367f080e153148a2f) Thanks [@clockworkgr](https://github.com/clockworkgr)! - Bump `@gnolang/tm2-js-client` to `^4.0.0`. Breaking changes inherited from it:
+  
+  - Eight more `/std.*` node errors now reject with their tm2 class instead of a generic `GnoABCIError`: the four session errors (`SessionNotFoundError`, `SessionExpiredError`, `SessionLimitError`, `SessionNotAllowedError`), `RestrictedTransferError`, `QueryTimeoutError`, `InvalidVestingScheduleError` and `VestingLockedCoinsError`. They no longer carry `type`, and `message` is the tm2 class message (e.g. `session not found error`), so match them with `instanceof`.
+  - Messages of the existing `/std.*` errors follow the node's `Error()` strings, e.g. `unknown request` is now `unknown request error` and `insufficient funds` is now `insufficient funds error`.
+  - JSON-RPC failures reject with `RPCRequestError` or `CodeExecutionRefusedError` instead of a plain `Error`.
+  - Account lookups reject with `AccountNotInitializedError` or `AccountDecodeError` instead of a plain `Error`, and `getAccountSequence` rejects on a malformed account response instead of returning 0.
+  - `ABCIAccount.BaseAccount.public_key.value` is optional (multisig keys expose `threshold` and `pubkeys`), and custom `Provider` implementations must add `simulateTx`.
+  
+  Also picked up: `estimateGas` works again (the transaction was sent base64-encoded twice), `simulateTx` is available on providers and wallets, signing rejects zero, empty or missing fees, and transactions containing U+2028 or U+2029 now verify.
+
+- [#280](https://github.com/gnolang/gno-js-client/pull/280) [`b2dc43e`](https://github.com/gnolang/gno-js-client/commit/b2dc43e2fa91752262176523779dd5deb3131daf) Thanks [@notJoon](https://github.com/notJoon)! - Add `MsgRun.max_send` ([gnolang/gno#6504](https://github.com/gnolang/gno/pull/6504)) and an optional trailing `maxSend` argument to `GnoWallet.executePackage`. A run may send at most `max_send` coins out of the caller's account, and none if it is empty.
+  
+  **Breaking:** `MsgRun.max_send` is required. Build messages with `MsgRun.create(...)` or set `max_send` explicitly (`""` for no sends).
+  
+  `fundsToCoins` now sorts coins by denom, drops zero amounts and throws on negative ones, so `send`, `max_deposit` and `max_send` encode the way the node expects.
+
+### Minor Changes
+
+- [#285](https://github.com/gnolang/gno-js-client/pull/285) [`bb7123f`](https://github.com/gnolang/gno-js-client/commit/bb7123fbba459b7a72fd14c2cdeb16f2a5a82413) Thanks [@notJoon](https://github.com/notJoon)! - Add `getRealmStorage` (`vm/qstorage`), `getStoragePrice` (`params/vm:p:storage_price`), and `getPackageDocument` (`vm/qdoc`), with optional query heights.
+  Storage and deposit use `bigint` to preserve uint64 precision, consistent with the existing 64-bit typed value decoder. Storage prices use the existing `TxSignCoin` shape (`{ denom, amount }`, with a decimal string amount). Package documentation preserves the node's raw JSON fields, including null lists and omitted optional fields.
+  Malformed storage responses and invalid price parameters reject. Node errors retain their existing typed error mapping.
+  
+  Breaking for custom `GnoProvider` implementations: the interface now requires `getRealmStorage`, `getStoragePrice`, and `getPackageDocument`. Providers extending `BaseGnoProvider` inherit them and need no change.
+
+- [#281](https://github.com/gnolang/gno-js-client/pull/281) [`81a3eb5`](https://github.com/gnolang/gno-js-client/commit/81a3eb5f6b31809fa034731596356f742f76afe8) Thanks [@notJoon](https://github.com/notJoon)! - Add `evaluateExpressionJSON` to query `vm/qeval_json` and return the node's raw amino `TypedValue` JSON (`{ results, "@error"? }`) without decoding values.
+  Queries against nodes without `qeval_json` reject with `UnknownRequestError`.
+  Add `decodeTypedValue` to decode primitive values and reject unsupported values with `UnsupportedTypedValueError`.
+  
+  Breaking for custom `GnoProvider` implementations: the interface now requires `evaluateExpressionJSON`. Providers extending `BaseGnoProvider` inherit it and need no change.
+
+### Patch Changes
+
+- [#285](https://github.com/gnolang/gno-js-client/pull/285) [`bb7123f`](https://github.com/gnolang/gno-js-client/commit/bb7123fbba459b7a72fd14c2cdeb16f2a5a82413) Thanks [@notJoon](https://github.com/notJoon)! - Return an empty list from `getSessions` when the node returns JSON `null` for an account with no sessions.
+
+- [#279](https://github.com/gnolang/gno-js-client/pull/279) [`d5e98f5`](https://github.com/gnolang/gno-js-client/commit/d5e98f5bcd509c647c7b85bda79a9a5c7dbd4290) Thanks [@notJoon](https://github.com/notJoon)! - Fix the signing payloads of `MsgCreateSession` and `MsgRevokeSession` to match the node's Amino JSON encoding. Previously, these transactions failed signature verification in three cases:
+  
+  - Empty `spend_limit` and zero `spend_period` values were included instead of omitted, causing `createSession` to fail with its default arguments.
+  - Non-secp256k1 session keys were signed using `{type_url, value}`. `/tm.PubKeyEd25519` and `/tm.PubKeyMultisig` keys are now encoded in Amino format, and unsupported key types are rejected before signing.
+  - `spendLimit` was signed without normalization. It is now trimmed, sorted by denom, and stripped of leading zeros to match the node's `ParseCoins` behavior.
+
 ## 3.1.0
 
 ### Minor Changes
