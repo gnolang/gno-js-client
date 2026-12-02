@@ -1,4 +1,8 @@
 import {
+  BinaryReader,
+  WireType,
+} from "@bufbuild/protobuf/wire";
+import {
   PubKeyMultisig,
   PubKeySecp256k1,
   Secp256k1PubKeyType,
@@ -10,6 +14,7 @@ import {
 } from "../../proto/gno/vm.js";
 import {
   Any,
+  MemPackage,
   MsgAddPackage,
   MsgCall,
   MsgCreateSession,
@@ -115,6 +120,43 @@ const pubKeyAnyToAminoJson = (pubKey: Any | undefined): unknown => {
   };
 };
 
+const MEM_PACKAGE_TYPE_TYPE_URL = "/gno.MemPackageType";
+
+const memPackageAnyToAminoJson = (value: Any): unknown => {
+  if (value.type_url !== MEM_PACKAGE_TYPE_TYPE_URL) {
+    throw new Error(`unsupported package value type ${value.type_url}`);
+  }
+
+  // gnovm/pkg/gnolang/mempackage.go: MemPackageType is a string, which amino encodes as field 1.
+  const reader = new BinaryReader(value.value);
+  let mptype = "";
+  while (reader.pos < reader.len) {
+    const [fieldNo, wireType] = reader.tag();
+    if (fieldNo === 1 && wireType === WireType.LengthDelimited) {
+      mptype = reader.string();
+    }
+    else {
+      reader.skip(wireType);
+    }
+  }
+
+  return {
+    "@type": value.type_url,
+    value: mptype,
+  };
+};
+
+// The node signs MemPackage.type and .info as amino JSON, not as the protobuf JSON of an Any.
+const memPackageToAminoJson = (pkg: MemPackage): unknown => ({
+  ...(MemPackage.toJSON(pkg) as object),
+  ...(pkg.type && {
+    type: memPackageAnyToAminoJson(pkg.type),
+  }),
+  ...(pkg.info && {
+    info: memPackageAnyToAminoJson(pkg.info),
+  }),
+});
+
 /**
  * Decodes (and unrolls) Transaction messages into full objects
  * @param {Any[]} messages the encoded transaction messages
@@ -145,6 +187,9 @@ export const decodeTxMessages = (messages: Any[]): unknown[] => {
         return {
           "@type": m.type_url,
           ...messageJson,
+          ...(decodedMessage.package && {
+            package: memPackageToAminoJson(decodedMessage.package),
+          }),
         };
       }
       case MsgEndpoint.MSG_RUN: {
@@ -156,6 +201,9 @@ export const decodeTxMessages = (messages: Any[]): unknown[] => {
         return {
           "@type": m.type_url,
           ...messageJson,
+          ...(decodedMessage.package && {
+            package: memPackageToAminoJson(decodedMessage.package),
+          }),
         };
       }
       case MsgEndpoint.MSG_ENABLE_PKG: {
