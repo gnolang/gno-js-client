@@ -42,6 +42,12 @@ export class UnsupportedTypedValueError extends Error {
   }
 }
 
+// Reads the Amino JSON by hand on purpose. The `gno.TypedValue` schema of
+// @gnolang/amino-ts decodes these values too, but it refuses JSON it has no
+// schema for, so a field or value type added by a newer node would make every
+// result unsupported until that package is regenerated. Reading only the
+// fields used here keeps results from such a node decodable. Sign documents
+// are the opposite case and do go through amino-ts (see `decodeTxMessages`).
 /**
  * Decodes primitive `TypeValue`s into their ECMAScript equivalents:
  *
