@@ -172,6 +172,9 @@ importers:
       '@cosmjs/ledger-amino':
         specifier: 0.39.0
         version: 0.39.0
+      '@gnolang/amino-ts':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@gnolang/tm2-js-client':
         specifier: ^4.0.0
         version: 4.0.0(debug@4.4.3)
@@ -420,6 +423,10 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@gnolang/amino-ts@0.4.0':
+    resolution: {integrity: sha512-4dePvv+E0Uw9oE4cl0KlS7CP6ISRg/A0yOnpwCT7VG5m8r0M6N5DFgEHhtRHn6oOwqMOLjISXREvvAKtz59xLA==}
+    engines: {node: '>=22'}
 
   '@gnolang/tm2-js-client@4.0.0':
     resolution: {integrity: sha512-y1E2I3oz/aoVgTtHcAKoV93eM2K75T1VnNB5ptoNUXzfCEp4K6A2HpBlK1AAQ0CI81ffFRsmvRIh0hyi5wVPGA==}
@@ -2372,6 +2379,8 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@gnolang/amino-ts@0.4.0': {}
 
   '@gnolang/tm2-js-client@4.0.0(debug@4.4.3)':
     dependencies:

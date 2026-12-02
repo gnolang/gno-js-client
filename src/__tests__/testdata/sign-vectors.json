@@ -1,0 +1,137 @@
+[
+  {
+    "name": "send",
+    "tx": "CnAKDS9iYW5rLk1zZ1NlbmQSXwooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIoZzFza25lcWFxeW51cjhkZzc5M2tuZmhzbDBjOXhqN2gwanR3dnBlNRoJMTAwMHVnbm90EhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/bank.MsgSend\",\"amount\":\"1000ugnot\",\"from_address\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"to_address\":\"g1skneqaqynur8dg793knfhsl0c9xj7h0jtwvpe5\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "send/multi-denom",
+    "tx": "CnUKDS9iYW5rLk1zZ1NlbmQSZAooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIoZzFza25lcWFxeW51cjhkZzc5M2tuZmhzbDBjOXhqN2gwanR3dnBlNRoONWZvbywxMDAwdWdub3QSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/bank.MsgSend\",\"amount\":\"5foo,1000ugnot\",\"from_address\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"to_address\":\"g1skneqaqynur8dg793knfhsl0c9xj7h0jtwvpe5\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "call/no-args",
+    "tx": "Ck4KCi92bS5tX2NhbGwSQAooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyIRZ25vLmxhbmQvci9kZW1vL2EqAUESEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "call/empty-args",
+    "tx": "Ck4KCi92bS5tX2NhbGwSQAooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyIRZ25vLmxhbmQvci9kZW1vL2EqAUESEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_call\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "call/args",
+    "tx": "ClsKCi92bS5tX2NhbGwSTQooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyIRZ25vLmxhbmQvci9kZW1vL2EqAUEyBWhlbGxvMgAyAjQyEhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_call\",\"args\":[\"hello\",\"\",\"42\"],\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "call/send-and-deposit",
+    "tx": "Cm8KCi92bS5tX2NhbGwSYQooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIONWZvbywxMDAwdWdub3QaDDIwMDAwMDB1Z25vdCIRZ25vLmxhbmQvci9kZW1vL2EqAUEyAXgSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_call\",\"args\":[\"x\"],\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"2000000ugnot\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"5foo,1000ugnot\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "call/escaped-text",
+    "tx": "CnwKCi92bS5tX2NhbGwSbgooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyIRZ25vLmxhbmQvci9kZW1vL2EqAUEyGDxiPiYicXVvdGVkIlwg4oCo4oCpfwEJCjISaMOpbGxvIPCfmIAg5pel5pysEhMIgK3iBBIMMTAwMDAwMHVnbm90IhFtZW1vIDwmPiDigKgg8J+YgA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"memo \\u003c\\u0026\\u003e \\u2028 😀\",\"msgs\":[{\"@type\":\"/vm.m_call\",\"args\":[\"\\u003cb\\u003e\\u0026\\\"quoted\\\"\\\\ \\u2028\\u2029\\u0001\\t\\n\",\"héllo 😀 日本\"],\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "addpkg",
+    "tx": "CscBCgwvdm0ubV9hZGRwa2cStgEKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSiQEKAWESEWduby5sYW5kL3IvZGVtby9hGjcKBWEuZ25vEi5wYWNrYWdlIGEKCmZ1bmMgQSgpIHN0cmluZyB7IHJldHVybiAiPGEmYj4iIH0KGjgKC2dub21vZC50b21sEiltb2R1bGUgPSAiZ25vLmxhbmQvci9kZW1vL2EiCmdubyA9ICIwLjkiChITCICt4gQSDDEwMDAwMDB1Z25vdA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_addpkg\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package a\\n\\nfunc A() string { return \\\"\\u003ca\\u0026b\\u003e\\\" }\\n\",\"name\":\"a.gno\"},{\"body\":\"module = \\\"gno.land/r/demo/a\\\"\\ngno = \\\"0.9\\\"\\n\",\"name\":\"gnomod.toml\"}],\"name\":\"a\",\"path\":\"gno.land/r/demo/a\"},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "addpkg/type-mpuserall",
+    "tx": "CusBCgwvdm0ubV9hZGRwa2cS2gEKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSrQEKAWESEWduby5sYW5kL3IvZGVtby9hGjcKBWEuZ25vEi5wYWNrYWdlIGEKCmZ1bmMgQSgpIHN0cmluZyB7IHJldHVybiAiPGEmYj4iIH0KGjgKC2dub21vZC50b21sEiltb2R1bGUgPSAiZ25vLmxhbmQvci9kZW1vL2EiCmdubyA9ICIwLjkiCiIiChMvZ25vLk1lbVBhY2thZ2VUeXBlEgsKCU1QVXNlckFsbBITCICt4gQSDDEwMDAwMDB1Z25vdA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_addpkg\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package a\\n\\nfunc A() string { return \\\"\\u003ca\\u0026b\\u003e\\\" }\\n\",\"name\":\"a.gno\"},{\"body\":\"module = \\\"gno.land/r/demo/a\\\"\\ngno = \\\"0.9\\\"\\n\",\"name\":\"gnomod.toml\"}],\"name\":\"a\",\"path\":\"gno.land/r/demo/a\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MPUserAll\"}},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "addpkg/send-and-deposit",
+    "tx": "CoQCCgwvdm0ubV9hZGRwa2cS8wEKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSrQEKAWESEWduby5sYW5kL3IvZGVtby9hGjcKBWEuZ25vEi5wYWNrYWdlIGEKCmZ1bmMgQSgpIHN0cmluZyB7IHJldHVybiAiPGEmYj4iIH0KGjgKC2dub21vZC50b21sEiltb2R1bGUgPSAiZ25vLmxhbmQvci9kZW1vL2EiCmdubyA9ICIwLjkiCiIiChMvZ25vLk1lbVBhY2thZ2VUeXBlEgsKCU1QVXNlckFsbBoJMTAwMHVnbm90Igw1MDAwMDAwdWdub3QSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_addpkg\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"5000000ugnot\",\"package\":{\"files\":[{\"body\":\"package a\\n\\nfunc A() string { return \\\"\\u003ca\\u0026b\\u003e\\\" }\\n\",\"name\":\"a.gno\"},{\"body\":\"module = \\\"gno.land/r/demo/a\\\"\\ngno = \\\"0.9\\\"\\n\",\"name\":\"gnomod.toml\"}],\"name\":\"a\",\"path\":\"gno.land/r/demo/a\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MPUserAll\"}},\"send\":\"1000ugnot\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "run",
+    "tx": "CnkKCS92bS5tX3J1bhJsCihnMTJrZDZrNGhhamwyZHRweGozMGRsd205amFrZHBkZWhxZmNrODRjIkAKBG1haW4aOAoIbWFpbi5nbm8SLHBhY2thZ2UgbWFpbgoKZnVuYyBtYWluKCkgeyBwcmludGxuKCJoaSIpIH0KEhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_run\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package main\\n\\nfunc main() { println(\\\"hi\\\") }\\n\",\"name\":\"main.gno\"}],\"name\":\"main\",\"path\":\"\"},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "run/type-mpuserprod",
+    "tx": "Cp8BCgkvdm0ubV9ydW4SkQEKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMiZQoEbWFpbho4CghtYWluLmdubxIscGFja2FnZSBtYWluCgpmdW5jIG1haW4oKSB7IHByaW50bG4oImhpIikgfQoiIwoTL2duby5NZW1QYWNrYWdlVHlwZRIMCgpNUFVzZXJQcm9kEhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_run\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package main\\n\\nfunc main() { println(\\\"hi\\\") }\\n\",\"name\":\"main.gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MPUserProd\"}},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "run/max-send",
+    "tx": "CokBCgkvdm0ubV9ydW4SfAooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyJACgRtYWluGjgKCG1haW4uZ25vEixwYWNrYWdlIG1haW4KCmZ1bmMgbWFpbigpIHsgcHJpbnRsbigiaGkiKSB9CioONWZvbywxMDAwdWdub3QSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_run\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"max_send\":\"5foo,1000ugnot\",\"package\":{\"files\":[{\"body\":\"package main\\n\\nfunc main() { println(\\\"hi\\\") }\\n\",\"name\":\"main.gno\"}],\"name\":\"main\",\"path\":\"\"},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "run/type-and-max-send",
+    "tx": "CqoBCgkvdm0ubV9ydW4SnAEKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMiZQoEbWFpbho4CghtYWluLmdubxIscGFja2FnZSBtYWluCgpmdW5jIG1haW4oKSB7IHByaW50bG4oImhpIikgfQoiIwoTL2duby5NZW1QYWNrYWdlVHlwZRIMCgpNUFVzZXJQcm9kKgkxMDAwdWdub3QSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_run\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"max_send\":\"1000ugnot\",\"package\":{\"files\":[{\"body\":\"package main\\n\\nfunc main() { println(\\\"hi\\\") }\\n\",\"name\":\"main.gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MPUserProd\"}},\"send\":\"\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "enable-pkg",
+    "tx": "CpMBChAvdm0ubV9lbmFibGVfcGtnEn8KKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSEWduby5sYW5kL3IvZGVtby9hGkAwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmEhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_enable_pkg\",\"approver\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"pkg_hash\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"pkg_height\":\"0\",\"pkg_path\":\"gno.land/r/demo/a\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "enable-pkg/no-hash",
+    "tx": "ClEKEC92bS5tX2VuYWJsZV9wa2cSPQooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIRZ25vLmxhbmQvci9kZW1vL2ESEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_enable_pkg\",\"approver\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"pkg_hash\":\"\",\"pkg_height\":\"0\",\"pkg_path\":\"gno.land/r/demo/a\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "reject-pkg",
+    "tx": "ClEKEC92bS5tX3JlamVjdF9wa2cSPQooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIRZ25vLmxhbmQvci9kZW1vL2ESEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/vm.m_reject_pkg\",\"pkg_path\":\"gno.land/r/demo/a\",\"sender\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/minimal",
+    "tx": "CoABChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEmYKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED10QrfFNADi1yP5rmbiwYh27aGbP06WgmZKPhNQMf2DYSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"0\",\"session_key\":{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/full",
+    "tx": "CsEBChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEqYBCihnMTJrZDZrNGhhamwyZHRweGozMGRsd205amFrZHBkZWhxZmNrODRjEjoKEy90bS5QdWJLZXlTZWNwMjU2azESIwohA9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2GIDM/ZMOIhl2bS9leGVjOmduby5sYW5kL3IvZGVtby9hIgliYW5rL3NlbmQqDjVmb28sMTAwMHVnbm90MIDGChITCICt4gQSDDEwMDAwMDB1Z25vdA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"allow_paths\":[\"vm/exec:gno.land/r/demo/a\",\"bank/send\"],\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"1900000000\",\"session_key\":{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"},\"spend_limit\":\"5foo,1000ugnot\",\"spend_period\":\"86400\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/wildcard",
+    "tx": "CoMBChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEmkKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED10QrfFNADi1yP5rmbiwYh27aGbP06WgmZKPhNQMf2DYiASoSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"allow_paths\":[\"*\"],\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"0\",\"session_key\":{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/ed25519",
+    "tx": "CoMBChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEmkKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSNwoRL3RtLlB1YktleUVkMjU1MTkSIgogBdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEogYgMz9kw4SEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"1900000000\",\"session_key\":{\"@type\":\"/tm.PubKeyEd25519\",\"value\":\"BdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEog=\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/multisig",
+    "tx": "CpICChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEvcBCihnMTJrZDZrNGhhamwyZHRweGozMGRsd205amFrZHBkZWhxZmNrODRjEsoBChIvdG0uUHViS2V5TXVsdGlzaWcSswEIAhI6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQPXRCt8U0AOLXI/muZuLBiHbtoZs/TpaCZko+E1Ax/YNhI3ChEvdG0uUHViS2V5RWQyNTUxORIiCiAF00EgmVGKrHywxmllRi3vP14k60uypgs7+XzywQ4SiBI6ChMvdG0uUHViS2V5U2VjcDI1NmsxEiMKIQJJKw0/w+HWwPLY3EyF1migPGLAdr1hpO4JJcyPGNzMwhITCICt4gQSDDEwMDAwMDB1Z25vdA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"0\",\"session_key\":{\"@type\":\"/tm.PubKeyMultisig\",\"pubkeys\":[{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"},{\"@type\":\"/tm.PubKeyEd25519\",\"value\":\"BdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEog=\"},{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"AkkrDT/D4dbA8tjcTIXWaKA8YsB2vWGk7gklzI8Y3MzC\"}],\"threshold\":\"2\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "create-session/nested-multisig",
+    "tx": "CuoCChYvYXV0aC5tX2NyZWF0ZV9zZXNzaW9uEs8CCihnMTJrZDZrNGhhamwyZHRweGozMGRsd205amFrZHBkZWhxZmNrODRjEqICChIvdG0uUHViS2V5TXVsdGlzaWcSiwIIARLKAQoSL3RtLlB1YktleU11bHRpc2lnErMBCAISOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED10QrfFNADi1yP5rmbiwYh27aGbP06WgmZKPhNQMf2DYSNwoRL3RtLlB1YktleUVkMjU1MTkSIgogBdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEogSOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiECSSsNP8Ph1sDy2NxMhdZooDxiwHa9YaTuCSXMjxjczMISOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED5po/rGwRSYZWZyWPb2++d8dyk7u771/YTmp2jDUcdVASEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_create_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"expires_at\":\"0\",\"session_key\":{\"@type\":\"/tm.PubKeyMultisig\",\"pubkeys\":[{\"@type\":\"/tm.PubKeyMultisig\",\"pubkeys\":[{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"},{\"@type\":\"/tm.PubKeyEd25519\",\"value\":\"BdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEog=\"},{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"AkkrDT/D4dbA8tjcTIXWaKA8YsB2vWGk7gklzI8Y3MzC\"}],\"threshold\":\"2\"},{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A+aaP6xsEUmGVmclj29vvnfHcpO7u+9f2E5qdow1HHVQ\"}],\"threshold\":\"1\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "revoke-session",
+    "tx": "CoABChYvYXV0aC5tX3Jldm9rZV9zZXNzaW9uEmYKKGcxMmtkNms0aGFqbDJkdHB4ajMwZGx3bTlqYWtkcGRlaHFmY2s4NGMSOgoTL3RtLlB1YktleVNlY3AyNTZrMRIjCiED10QrfFNADi1yP5rmbiwYh27aGbP06WgmZKPhNQMf2DYSEwiAreIEEgwxMDAwMDAwdWdub3Q=",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_revoke_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"session_key\":{\"@type\":\"/tm.PubKeySecp256k1\",\"value\":\"A9dEK3xTQA4tcj+a5m4sGIdu2hmz9OloJmSj4TUDH9g2\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "revoke-session/ed25519",
+    "tx": "Cn0KFi9hdXRoLm1fcmV2b2tlX3Nlc3Npb24SYwooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxI3ChEvdG0uUHViS2V5RWQyNTUxORIiCiAF00EgmVGKrHywxmllRi3vP14k60uypgs7+XzywQ4SiBITCICt4gQSDDEwMDAwMDB1Z25vdA==",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_revoke_session\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"session_key\":{\"@type\":\"/tm.PubKeyEd25519\",\"value\":\"BdNBIJlRiqx8sMZpZUYt7z9eJOtLsqYLO/l88sEOEog=\"}}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "revoke-all-sessions",
+    "tx": "CkkKGy9hdXRoLm1fcmV2b2tlX2FsbF9zZXNzaW9ucxIqCihnMTJrZDZrNGhhamwyZHRweGozMGRsd205amFrZHBkZWhxZmNrODRjEhMIgK3iBBIMMTAwMDAwMHVnbm90",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"\",\"msgs\":[{\"@type\":\"/auth.m_revoke_all_sessions\",\"creator\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\"}],\"sequence\":\"7\"}"
+  },
+  {
+    "name": "multi-msg",
+    "tx": "Cm0KDS9iYW5rLk1zZ1NlbmQSXAooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YxIoZzFza25lcWFxeW51cjhkZzc5M2tuZmhzbDBjOXhqN2gwanR3dnBlNRoGMXVnbm90ClEKCi92bS5tX2NhbGwSQwooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyIRZ25vLmxhbmQvci9kZW1vL2EqAUEyAXgKnwEKCS92bS5tX3J1bhKRAQooZzEya2Q2azRoYWpsMmR0cHhqMzBkbHdtOWpha2RwZGVocWZjazg0YyJlCgRtYWluGjgKCG1haW4uZ25vEixwYWNrYWdlIG1haW4KCmZ1bmMgbWFpbigpIHsgcHJpbnRsbigiaGkiKSB9CiIjChMvZ25vLk1lbVBhY2thZ2VUeXBlEgwKCk1QVXNlclByb2QSEwiAreIEEgwxMDAwMDAwdWdub3QiDnRocmVlIG1lc3NhZ2Vz",
+    "signBytes": "{\"account_number\":\"42\",\"chain_id\":\"dev\",\"fee\":{\"amount\":[{\"amount\":\"1000000\",\"denom\":\"ugnot\"}],\"gas\":\"5000000\"},\"memo\":\"three messages\",\"msgs\":[{\"@type\":\"/bank.MsgSend\",\"amount\":\"1ugnot\",\"from_address\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"to_address\":\"g1skneqaqynur8dg793knfhsl0c9xj7h0jtwvpe5\"},{\"@type\":\"/vm.m_call\",\"args\":[\"x\"],\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"func\":\"A\",\"max_deposit\":\"\",\"pkg_path\":\"gno.land/r/demo/a\",\"send\":\"\"},{\"@type\":\"/vm.m_run\",\"caller\":\"g12kd6k4hajl2dtpxj30dlwm9jakdpdehqfck84c\",\"max_deposit\":\"\",\"package\":{\"files\":[{\"body\":\"package main\\n\\nfunc main() { println(\\\"hi\\\") }\\n\",\"name\":\"main.gno\"}],\"name\":\"main\",\"path\":\"\",\"type\":{\"@type\":\"/gno.MemPackageType\",\"value\":\"MPUserProd\"}},\"send\":\"\"}],\"sequence\":\"7\"}"
+  }
+]

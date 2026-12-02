@@ -48,7 +48,7 @@ describe("account session messages", () => {
   test("encodes and decodes MsgCreateSession", () => {
     const sessionKey = secp256k1PubKeyToAny(sessionPubKey);
     const message = MsgCreateSession.create({
-      creator: "g1master",
+      creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
       session_key: sessionKey,
       expires_at: 1_700_000_000n,
       allow_paths: ["gno.land/r/demo/boards"],
@@ -64,7 +64,7 @@ describe("account session messages", () => {
   // upstream/master: auth/msgs.go omits empty limits/paths; std/coin.go sorts denoms.
   test("includes sorted spend limits and period in createSession signing JSON", async () => {
     const wallet = new GnoWallet();
-    vi.spyOn(wallet, "getAddress").mockResolvedValue("g1master");
+    vi.spyOn(wallet, "getAddress").mockResolvedValue("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5");
     const signSpy = vi.spyOn(wallet, "signTransaction").mockImplementation(async tx => tx);
     vi.spyOn(wallet, "sendTransaction").mockResolvedValue({
     } as never);
@@ -81,7 +81,7 @@ describe("account session messages", () => {
     expect(decodeTxMessages(signSpy.mock.calls[0][0].messages)).toEqual([
       {
         "@type": MsgEndpoint.MSG_CREATE_SESSION,
-        creator: "g1master",
+        creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
         session_key: sessionKeyJSON,
         expires_at: "0",
         allow_paths: ["*"],
@@ -94,15 +94,15 @@ describe("account session messages", () => {
   test("decodes account session transaction messages for signing", () => {
     const sessionKey = secp256k1PubKeyToAny(sessionPubKey);
     const createSession = MsgCreateSession.create({
-      creator: "g1master",
+      creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
       session_key: sessionKey,
     });
     const revokeSession = MsgRevokeSession.create({
-      creator: "g1master",
+      creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
       session_key: sessionKey,
     });
     const revokeAllSessions = MsgRevokeAllSessions.create({
-      creator: "g1master",
+      creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
     });
 
     expect(decodeTxMessages([
@@ -121,18 +121,18 @@ describe("account session messages", () => {
     ])).toEqual([
       {
         "@type": MsgEndpoint.MSG_CREATE_SESSION,
-        creator: "g1master",
+        creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
         session_key: sessionKeyJSON,
         expires_at: "0",
       },
       {
         "@type": MsgEndpoint.MSG_REVOKE_SESSION,
-        creator: "g1master",
+        creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
         session_key: sessionKeyJSON,
       },
       {
         "@type": MsgEndpoint.MSG_REVOKE_ALL_SESSIONS,
-        creator: "g1master",
+        creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
       },
     ]);
   });
@@ -164,14 +164,14 @@ describe("account session messages", () => {
         {
           type_url: MsgEndpoint.MSG_CREATE_SESSION,
           value: MsgCreateSession.encode(MsgCreateSession.create({
-            creator: "g1master",
+            creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
             session_key,
           })).finish(),
         },
       ])).toEqual([
         {
           "@type": MsgEndpoint.MSG_CREATE_SESSION,
-          creator: "g1master",
+          creator: "g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5",
           session_key: expected,
           expires_at: "0",
         },
@@ -190,7 +190,7 @@ describe("account session messages", () => {
           },
         })).finish(),
       },
-    ])).toThrow("unsupported session public key type /unknown.PubKey");
+    ])).toThrow("invalid /auth.m_create_session message: unmarshal to auth.MsgCreateSession failed: amino: unrecognized concrete type full name unknown.PubKey");
   });
 });
 
@@ -200,6 +200,6 @@ describe("getSessions", () => {
       abciQuery: async () => nodeResponse(undefined, "", "null"),
     } as unknown as Tm2Client);
 
-    expect(await provider.getSessions("g1master")).toEqual([]);
+    expect(await provider.getSessions("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")).toEqual([]);
   });
 });
