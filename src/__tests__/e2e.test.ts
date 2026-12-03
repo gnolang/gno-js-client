@@ -1,5 +1,6 @@
 import {
   TransactionEndpoint,
+  Tx,
   TxFee,
 } from "@gnolang/tm2-js-client";
 import {
@@ -15,6 +16,7 @@ import {
 } from "vitest";
 
 import {
+  decodeTxMessages,
   defaultTxFee,
   GnoABCIError,
   GnoJSONRPCProvider,
@@ -22,7 +24,10 @@ import {
   InvalidPkgPathError,
   MemFile,
   MemPackage,
+  MsgAddPackage,
+  MsgEndpoint,
   NoRenderDeclError,
+  parseStorageEvents,
 } from "../index.js";
 
 describe("E2E Tests", () => {
@@ -142,6 +147,55 @@ describe("E2E Tests", () => {
         txFee,
       ),
     ).resolves.not.toThrow();
+  });
+
+  test("simulateTx reports gas used and storage deposit events", async () => {
+    const creator = await gnoWallet.getAddress();
+    const pkgName = "simpkg" + Math.floor(Math.random() * 10000);
+    const pkgPath = `gno.land/p/${creator}/${pkgName}`;
+    const memPackage: MemPackage = {
+      name: pkgName,
+      path: pkgPath,
+      files: [
+        {
+          name: "gnomod.toml",
+          body: `module = "${pkgPath}"\ngno = "0.9"\n`,
+        },
+        {
+          name: `${pkgName}.gno`,
+          body: `package ${pkgName}\n\nfunc Hello() string { return "hi" }\n`,
+        },
+      ],
+    };
+    const msg: MsgAddPackage = {
+      creator,
+      package: memPackage,
+      send: "",
+      max_deposit: "",
+    };
+    const tx: Tx = {
+      messages: [
+        {
+          type_url: MsgEndpoint.MSG_ADD_PKG,
+          value: MsgAddPackage.encode(msg).finish(),
+        },
+      ],
+      fee: txFee,
+      memo: "",
+      signatures: [],
+    };
+
+    const signedTx = await gnoWallet.signTransaction(tx, decodeTxMessages);
+    const simRes = await gnoWallet.simulateTx(signedTx);
+    expect(simRes.gas_used).toBeGreaterThan(0n);
+
+    const storage = parseStorageEvents(simRes.response_base?.events);
+
+    expect(storage.deposits.length).toBeGreaterThanOrEqual(1);
+    expect(storage.bytesDelta).toBeGreaterThan(0n);
+    const ugnot = storage.coinsDelta.find(c => c.denom === "ugnot");
+    expect(ugnot).toBeDefined();
+    expect(ugnot!.amount).toBeGreaterThan(0n);
   });
 
   test("a missing package is reported as InvalidPkgPathError", async () => {
