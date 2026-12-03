@@ -7,6 +7,9 @@ export enum VMEndpoint {
   DOC = "qdoc",
   STORAGE = "qstorage",
   PATHS = "qpaths",
+  PACKAGE_JSON = "qpkg_json",
+  OBJECT_JSON = "qobject_json",
+  TYPE_JSON = "qtype_json",
 }
 
 export enum ParamsEndpoint {

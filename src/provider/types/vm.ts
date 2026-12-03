@@ -89,3 +89,24 @@ export interface DocumentationType {
   file?: string
   line?: string
 }
+
+/** vm/keeper.go QueryPkg pairs names[i] with the raw amino TypedValue at values[i]. */
+export interface PackageJSON {
+  names: string[]
+  values: TypedValueJSON[]
+}
+
+/** vm/keeper.go QueryObjectJSON wraps an amino JSON value with a top-level "@type". */
+export interface ObjectJSON {
+  objectid: string
+  value: unknown
+}
+
+/**
+ * QueryType wraps the bounded marshalTypeJSON encoding. It omits method sets and function/interface
+ * signatures and encodes types deeper than depth 8 (root 0) as null.
+ */
+export interface TypeJSON {
+  typeid: string
+  type: unknown
+}
