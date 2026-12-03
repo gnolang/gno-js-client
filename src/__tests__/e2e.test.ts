@@ -205,6 +205,20 @@ describe("E2E Tests", () => {
       .rejects.toBeInstanceOf(InvalidPkgPathError);
   });
 
+  test("package metadata reports live and absent packages", async () => {
+    const live = await provider.getPackageMeta("gno.land/r/tests/vm");
+    expect(live).toMatchObject({
+      path: "gno.land/r/tests/vm",
+      status: "live",
+    });
+
+    const absent = await provider.getPackageMeta("gno.land/r/does/not/exist");
+    expect(absent).toEqual({
+      path: "gno.land/r/does/not/exist",
+      status: "absent",
+    });
+  });
+
   test("an account without sessions lists none", async () => {
     // The node encodes the empty list as JSON null.
     await expect(provider.getSessions("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")).resolves.toEqual([]);
