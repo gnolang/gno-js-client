@@ -22,6 +22,7 @@ import {
   ObjectJSON,
   PackageDocumentation,
   PackageJSON,
+  PackageMeta,
   RealmStorage,
   SessionAccountInfo,
   TypeJSON,
@@ -124,6 +125,13 @@ export interface GnoProvider extends Provider {
    * @param {number} [height=0] the height for querying.
    */
   getPackageDocument(packagePath: string, height?: number): Promise<PackageDocumentation>
+
+  /**
+   * Fetches deployment status and submission metadata for a package path
+   * @param {string} packagePath the gno package path
+   * @param {number} [height=0] the height for querying.
+   */
+  getPackageMeta(packagePath: string, height?: number): Promise<PackageMeta>
 
   /**
    * Fetches the file content, or the list of files if the path is a directory
@@ -261,6 +269,17 @@ export abstract class BaseGnoProvider extends BaseTm2Provider implements GnoProv
   async getPackageDocument(packagePath: string, height?: number): Promise<PackageDocumentation> {
     const abciResponse = await this.abciQuery({
       path: `vm/${VMEndpoint.DOC}`,
+      data: encodeVMQueryData([packagePath]),
+      height: height ?? 0,
+      prove: false,
+    });
+
+    return JSON.parse(extractStringFromResponse(abciResponse.response.ResponseBase.Data));
+  }
+
+  async getPackageMeta(packagePath: string, height?: number): Promise<PackageMeta> {
+    const abciResponse = await this.abciQuery({
+      path: `vm/${VMEndpoint.PACKAGE_META}`,
       data: encodeVMQueryData([packagePath]),
       height: height ?? 0,
       prove: false,
