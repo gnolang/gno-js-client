@@ -89,3 +89,16 @@ export interface DocumentationType {
   file?: string
   line?: string
 }
+
+export type PackageMetaStatus = "live" | "inert" | "absent";
+
+/** Raw JSON from gno.land/pkg/sdk/vm.PackageMeta. Optional fields are omitted when unset; missing paths return `{ path, status: "absent" }`. */
+export interface PackageMeta {
+  path: string
+  status: PackageMetaStatus
+  creator?: string
+  height?: number
+  max_deposit?: string
+  reason?: string
+  pending?: boolean
+}
