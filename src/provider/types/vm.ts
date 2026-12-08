@@ -110,3 +110,19 @@ export interface TypeJSON {
   typeid: string
   type: unknown
 }
+
+export type PackageMetaStatus = "live" | "inert" | "absent";
+
+/** Raw JSON from gno.land/pkg/sdk/vm.PackageMeta. Optional fields are omitted when unset; missing paths return `{ path, status: "absent" }`. */
+export interface PackageMeta {
+  path: string
+  status: PackageMetaStatus
+  creator?: string
+  /** Block the package was submitted in, not the one that activated it. */
+  height?: number
+  max_deposit?: string
+  /** Why the package is not live yet. Also set on a `live` path whose pending submission can never be enabled. */
+  reason?: string
+  /** A submission awaits an approver. Can be `true` on a `live` private realm with a redeploy parked over it. */
+  pending?: boolean
+}
