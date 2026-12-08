@@ -1,0 +1,37 @@
+[
+  {
+    "name": "deposit",
+    "type_url": "/tm.StorageDepositEvent",
+    "value": "CIAQEgsxMDI0MDB1Z25vdBoRZ25vLmxhbmQvci9kZW1vL2E="
+  },
+  {
+    "name": "unlock",
+    "type_url": "/tm.StorageUnlockEvent",
+    "value": "CP8HEgo1MTIwMHVnbm90GhFnbm8ubGFuZC9yL2RlbW8vYQ=="
+  },
+  {
+    "name": "unlock/withheld",
+    "type_url": "/tm.StorageUnlockEvent",
+    "value": "CP8DEgoyNTYwMHVnbm90GhFnbm8ubGFuZC9yL2RlbW8vYSAB"
+  },
+  {
+    "name": "unlock/equal-refund",
+    "type_url": "/tm.StorageUnlockEvent",
+    "value": "CP8PEgsxMDI0MDB1Z25vdBoRZ25vLmxhbmQvci9kZW1vL2E="
+  },
+  {
+    "name": "deposit/large-amount",
+    "type_url": "/tm.StorageDepositEvent",
+    "value": "CIKAgICAgIAgEhU5MDA3MTk5MjU0NzQwOTkzdWdub3QaFWduby5sYW5kL3IvZGVtby9sYXJnZQ=="
+  },
+  {
+    "name": "deposit/zero-fee",
+    "type_url": "/tm.StorageDepositEvent",
+    "value": "CBQaEWduby5sYW5kL3IvZGVtby9j"
+  },
+  {
+    "name": "deposit/non-ugnot",
+    "type_url": "/tm.StorageDepositEvent",
+    "value": "CMgBEgY1MDBmb28aEWduby5sYW5kL3IvZGVtby9i"
+  }
+]
