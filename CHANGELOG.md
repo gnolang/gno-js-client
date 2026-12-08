@@ -1,5 +1,37 @@
 # Changelog
 
+## 4.1.0
+
+### Minor Changes
+
+- [#294](https://github.com/gnolang/gno-js-client/pull/294) [`1751236`](https://github.com/gnolang/gno-js-client/commit/175123645c002eb5a300a968a031a1053e7e2714) Thanks [@notJoon](https://github.com/notJoon)! - Add `getPackageMeta(packagePath, height?)` to `GnoProvider` and `BaseGnoProvider` for querying the `vm/qpkgmeta_json` endpoint (`VMEndpoint.PACKAGE_META`), along with the `PackageMeta` and `PackageMetaStatus` types.
+  
+  **Breaking change:** Custom `GnoProvider` implementations must implement `getPackageMeta`. Providers extending `BaseGnoProvider` inherit it automatically and require no changes.
+
+- [#295](https://github.com/gnolang/gno-js-client/pull/295) [`576e4ba`](https://github.com/gnolang/gno-js-client/commit/576e4ba75275c63ded6b5308ca045a3e533e9bb9) Thanks [@notJoon](https://github.com/notJoon)! - Add three new provider methods for querying JSON data from the VM:
+  
+  - `getPackageJSON(packagePath: string, height?: number)` queries `vm/qpkg_json` (`VMEndpoint.PACKAGE_JSON`) and returns `PackageJSON`.
+  - `getObjectJSON(objectId: string, height?: number)` queries `vm/qobject_json` (`VMEndpoint.OBJECT_JSON`) and returns `ObjectJSON`.
+  - `getTypeJSON(typeId: string, height?: number)` queries `vm/qtype_json` (`VMEndpoint.TYPE_JSON`) and returns `TypeJSON`.
+  
+  All three methods return parsed JSON envelopes without decoding the underlying values. Nodes that do not support these endpoints reject the requests with `UnknownRequestError`.
+  
+  **Breaking change:** Custom `GnoProvider` implementations must implement the three new methods. Providers extending `BaseGnoProvider` inherit them automatically and require no changes.
+
+- [#292](https://github.com/gnolang/gno-js-client/pull/292) [`b39d5dc`](https://github.com/gnolang/gno-js-client/commit/b39d5dc20e1f04797118bbd3e52bc74c33c24a0c) Thanks [@notJoon](https://github.com/notJoon)! - Add `parseStorageEvents` to decode `/tm.StorageDepositEvent` and `/tm.StorageUnlockEvent` entries from ABCI events (for example, `parseStorageEvents((await wallet.simulateTx(tx)).response_base?.events)`).
+  
+  - Returns decoded `deposits` and `unlocks` along with aggregated `bytesDelta` (`bigint`) and per-denomination `coinsDelta` (`CoinValue[]`, sorted by denomination with zero totals dropped and negative amounts representing net refunds).
+  - Omits refunds where `refundWithheld` is `true` from `coinsDelta`, matching `gnokey` (`GetStorageInfo`).
+  - Accepts only the binary `Any` events returned by `simulateTx`. Amino JSON events from a delivered transaction (`{"@type": ...}` with no `type_url`) throw instead of returning all-zero totals.
+  - Exports the `StorageEvents`, `StorageDepositEvent`, `StorageUnlockEvent` and `CoinValue` (`{ denom: string, amount: bigint }`) types.
+
+- [#290](https://github.com/gnolang/gno-js-client/pull/290) [`de6445d`](https://github.com/gnolang/gno-js-client/commit/de6445d6f61e1667605f8ebe2acf0ea7172383de) Thanks [@clockworkgr](https://github.com/clockworkgr)! - Build the sign document with [`@gnolang/amino-ts`](https://github.com/gnolang/amino-ts), which renders messages from the same type information as the Go code, instead of a hand-written rendering per message type.
+  
+  - Fixes signing a transaction whose `MemPackage` has `type` set, as `gnokey maketx addpkg` and `gnokey maketx run` build them: the type was rendered as `{"type_url", "value": <base64>}` where the node signs `{"@type": "/gno.MemPackageType", "value": "MPUserAll"}`, so the node refused the signature ([#288](https://github.com/gnolang/gno-js-client/issues/288)). Transactions built by `deployPackage` and `executePackage` were not affected, since they leave `type` unset.
+  - `decodeTxMessages` now refuses a message the node could not decode, before anything is signed: an address that is not valid bech32, coins that do not parse, an unknown public key type or malformed bytes throw `invalid <type> message: ...`. These used to be signed and then rejected by the node.
+  - Coins are rendered as the node reads them (sorted by denomination, without leading zeros), and a type URL alias is signed as the registered URL.
+  - `sortCoins` uses the `std.ParseCoins` port from amino-ts. Input that `ParseCoins` rejects, such as a zero amount or a duplicate denomination, is returned unchanged.
+
 ## 4.0.0
 
 ### Major Changes
