@@ -19,10 +19,12 @@ import {
   GnoABCIError,
   GnoJSONRPCProvider,
   GnoWallet,
+  InvalidExprError,
   InvalidPkgPathError,
   MemFile,
   MemPackage,
   NoRenderDeclError,
+  ObjectNotFoundError,
 } from "../index.js";
 
 describe("E2E Tests", () => {
@@ -203,6 +205,51 @@ describe("E2E Tests", () => {
     });
     await expect(provider.getPackageDocument("gno.land/r/does/not/exist"))
       .rejects.toBeInstanceOf(InvalidPkgPathError);
+  });
+
+  test("package state references resolve to their object and type", async () => {
+    const pkg = await provider.getPackageJSON("gno.land/r/tests/vm");
+    expect(pkg.names).toEqual(expect.arrayContaining(["zero", "TestRealmObjectValue"]));
+
+    const zero = pkg.values[pkg.names.indexOf("zero")]?.V as {
+      Base: {
+        ObjectID: string
+      }
+    };
+    expect(zero).toMatchObject({
+      Base: {
+        "@type": "/gno.RefValue",
+        ObjectID: expect.any(String),
+      },
+    });
+    const objectId = zero.Base.ObjectID;
+    await expect(provider.getObjectJSON(objectId)).resolves.toMatchObject({
+      objectid: objectId,
+      value: {
+        "@type": expect.any(String),
+      },
+    });
+
+    const refType = pkg.values[pkg.names.indexOf("TestRealmObjectValue")]?.T as {
+      ID: string
+    };
+    expect(refType).toMatchObject({
+      "@type": "/gno.RefType",
+      ID: expect.any(String),
+    });
+    await expect(provider.getTypeJSON(refType.ID)).resolves.toMatchObject({
+      typeid: refType.ID,
+      type: {
+        "@type": "/gno.DeclaredType",
+      },
+    });
+
+    await expect(provider.getPackageJSON("gno.land/r/does/not/exist"))
+      .rejects.toBeInstanceOf(InvalidPkgPathError);
+    await expect(provider.getObjectJSON("0000000000000000000000000000000000000000:999"))
+      .rejects.toBeInstanceOf(ObjectNotFoundError);
+    await expect(provider.getTypeJSON("gno.land/r/tests/vm.MissingType"))
+      .rejects.toBeInstanceOf(InvalidExprError);
   });
 
   test("an account without sessions lists none", async () => {

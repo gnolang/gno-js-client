@@ -19,9 +19,12 @@ import {
 import {
   EvalJSONResult,
   FunctionSignature,
+  ObjectJSON,
   PackageDocumentation,
+  PackageJSON,
   RealmStorage,
   SessionAccountInfo,
+  TypeJSON,
 } from "./types/index.js";
 import {
   encodeVMQueryData,
@@ -128,6 +131,29 @@ export interface GnoProvider extends Provider {
    * @param {number} [height=0] the height for querying.
    */
   getFileContent(packagePath: string, height?: number): Promise<string>
+
+  /**
+   * Fetches the parsed package envelope with names and undecoded values.
+   * @param {string} packagePath the gno package path
+   * @param {number} [height=0] the height for querying.
+   */
+  getPackageJSON(packagePath: string, height?: number): Promise<PackageJSON>
+
+  /**
+   * Fetches the parsed object envelope with its undecoded amino value.
+   * Package references omit ObjectID. Use getPackageJSON with their PkgPath.
+   * Synthetic /gno.ExportRefValue IDs such as ":1" cannot be fetched. Malformed IDs reject with InvalidExprError.
+   * @param {string} objectId the "<40 hex>:<n>" ObjectID from a /gno.RefValue, e.g. in getPackageJSON values
+   * @param {number} [height=0] the height for querying.
+   */
+  getObjectJSON(objectId: string, height?: number): Promise<ObjectJSON>
+
+  /**
+   * Fetches the parsed type envelope (see TypeJSON for what the encoding omits). Missing types reject with InvalidExprError.
+   * @param {string} typeId the "<pkgpath>.<Name>" ID from a /gno.RefType
+   * @param {number} [height=0] the height for querying.
+   */
+  getTypeJSON(typeId: string, height?: number): Promise<TypeJSON>
 }
 
 /**
@@ -252,6 +278,54 @@ export abstract class BaseGnoProvider extends BaseTm2Provider implements GnoProv
     });
 
     return extractOptionalStringFromResponse(abciResponse.response.ResponseBase.Data);
+  }
+
+  async getPackageJSON(packagePath: string, height?: number): Promise<PackageJSON> {
+    const abciResponse = await this.abciQuery({
+      path: `vm/${VMEndpoint.PACKAGE_JSON}`,
+      data: encodeVMQueryData([packagePath]),
+      height: height ?? 0,
+      prove: false,
+    });
+
+    const result = JSON.parse(extractStringFromResponse(abciResponse.response.ResponseBase.Data));
+    if (!Array.isArray(result?.names) || !Array.isArray(result?.values) || result.names.length !== result.values.length) {
+      throw new Error(`vm/${VMEndpoint.PACKAGE_JSON} response must contain names and values arrays of equal length`);
+    }
+
+    return result;
+  }
+
+  async getObjectJSON(objectId: string, height?: number): Promise<ObjectJSON> {
+    const abciResponse = await this.abciQuery({
+      path: `vm/${VMEndpoint.OBJECT_JSON}`,
+      data: encodeVMQueryData([objectId]),
+      height: height ?? 0,
+      prove: false,
+    });
+
+    const result = JSON.parse(extractStringFromResponse(abciResponse.response.ResponseBase.Data));
+    if (typeof result?.objectid !== "string" || !("value" in result)) {
+      throw new Error(`vm/${VMEndpoint.OBJECT_JSON} response must contain a string objectid and a value field`);
+    }
+
+    return result;
+  }
+
+  async getTypeJSON(typeId: string, height?: number): Promise<TypeJSON> {
+    const abciResponse = await this.abciQuery({
+      path: `vm/${VMEndpoint.TYPE_JSON}`,
+      data: encodeVMQueryData([typeId]),
+      height: height ?? 0,
+      prove: false,
+    });
+
+    const result = JSON.parse(extractStringFromResponse(abciResponse.response.ResponseBase.Data));
+    if (typeof result?.typeid !== "string" || result.type == null) {
+      throw new Error(`vm/${VMEndpoint.TYPE_JSON} response must contain a string typeid and a non-null type field`);
+    }
+
+    return result;
   }
 
   async getFunctionSignatures(
