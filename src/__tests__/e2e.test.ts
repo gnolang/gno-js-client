@@ -320,6 +320,10 @@ describe("E2E Tests", () => {
     });
   });
 
+  test("a chain that parks nothing lists no inert paths", async () => {
+    await expect(provider.getInertPaths("gno.land/")).resolves.toEqual([]);
+  });
+
   test("an account without sessions lists none", async () => {
     // The node encodes the empty list as JSON null.
     await expect(provider.getSessions("g1jg8mtutu9khhfwc4nxmuhcpftf0pajdhfvsqf5")).resolves.toEqual([]);

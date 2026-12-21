@@ -134,6 +134,13 @@ export interface GnoProvider extends Provider {
   getPackageMeta(packagePath: string, height?: number): Promise<PackageMeta>
 
   /**
+   * Lists packages parked awaiting an approver, under a path prefix
+   * @param {string} prefix the package path prefix, e.g. "gno.land/r/"
+   * @param {number} [height=0] the height for querying.
+   */
+  getInertPaths(prefix: string, height?: number): Promise<string[]>
+
+  /**
    * Fetches the file content, or the list of files if the path is a directory
    * @param {string} packagePath the gno package path
    * @param {number} [height=0] the height for querying.
@@ -463,5 +470,24 @@ export abstract class BaseGnoProvider extends BaseTm2Provider implements GnoProv
       // Not JSON, treat as newline-separated paths
     }
     return raw.split("\n").filter(p => p.length > 0);
+  }
+
+  async getInertPaths(prefix: string, height?: number): Promise<string[]> {
+    const abciResponse = await this.abciQuery({
+      path: `vm/${VMEndpoint.INERT_PATHS}`,
+      data: encodeVMQueryData([prefix]),
+      height: height ?? 0,
+      prove: false,
+    });
+
+    const {
+      ResponseBase,
+    } = abciResponse.response;
+
+    if (!ResponseBase.Data) {
+      return [];
+    }
+
+    return extractStringFromResponse(ResponseBase.Data).split("\n").filter(p => p.length > 0);
   }
 }
