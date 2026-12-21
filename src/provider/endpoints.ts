@@ -11,6 +11,7 @@ export enum VMEndpoint {
   OBJECT_JSON = "qobject_json",
   TYPE_JSON = "qtype_json",
   PACKAGE_META = "qpkgmeta_json",
+  INERT_PATHS = "qinertpaths",
 }
 
 export enum ParamsEndpoint {
